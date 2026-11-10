@@ -22,10 +22,17 @@ const employeeSchema = new mongoose.Schema({
         type: String, 
         required: false 
     },
+    location: { 
+        type: String, required: false 
+    },
+    employeeId: { 
+        type: String, required: false 
+    },
     status: { 
         type: String, 
         default: 'Active' 
     }
+
 }, { 
     // Automatically adds createdAt and updatedAt fields
     timestamps: true 

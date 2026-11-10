@@ -5,6 +5,8 @@ const Employee = require('../models/Employee');
 // 1. POST: Add a new employee
 router.post('/', async (req, res) => {
     try {
+        // NEW: Generate a random ID like EMP-1234
+        req.body.employeeId = "EMP-" + Math.floor(Math.random() * 10000);
         // Create a new employee using the data sent from the frontend (req.body)
         const newEmployee = new Employee(req.body);
         const savedEmployee = await newEmployee.save();

@@ -169,10 +169,10 @@ async function saveEmployee(event) {
               {visibleEmployees.map((employee) => <article key={employee._id || employee.id} className="employee-card">
                 <button className="card-profile-button" onClick={() => selectEmployee(employee)} aria-label={`View ${employee.name}'s details`}>
                   <div className="card-top"><div className={`person-avatar ${employee.color}`}>{getInitials(employee.name)}</div><span className="view-profile">View profile ↗</span></div>
-                  <div className="person-info"><h3>{employee.name}</h3><p>{employee.role}</p></div>
+                  <div className="person-info"><h3>{employee.name}</h3><p>{employee.position}</p></div>
                   <div className="card-rule" />
                   <div className="person-meta"><span className="department-tag">{employee.department}</span><span>{employee.location}</span></div>
-                  <span className="employee-id">{employee.id}</span>
+                  <span className="employee-id">{employee.employeeId}</span>
                 </button>
                 <a className="email-link" href={`mailto:${employee.email}`}>{employee.email}<span>↗</span></a>
               </article>)}
@@ -188,12 +188,12 @@ async function saveEmployee(event) {
           <button className="modal-close" onClick={() => setModal(null)} aria-label="Close dialog">×</button>
           {modal.type === 'details' ? <>
             <div className={`detail-avatar person-avatar ${modal.employee.color}`}>{getInitials(modal.employee.name)}</div>
-            <h2 id="modal-title">{modal.employee.name}</h2><p className="modal-copy">{modal.employee.role}</p>
+            <h2 id="modal-title">{modal.employee.name}</h2><p className="modal-copy">{modal.employee.position}</p>
             <div className="profile-details">
               <div><span>Department</span><strong>{modal.employee.department}</strong></div>
               <div><span>Location</span><strong>{modal.employee.location}</strong></div>
               <div><span>Work email</span><a href={`mailto:${modal.employee.email}`}>{modal.employee.email}</a></div>
-              <div><span>Employee ID</span><strong>{modal.employee.id}</strong></div>
+              <div><span>Employee ID</span><strong>{modal.employee.employeeId}</strong></div>
             </div>
             <div className="modal-actions profile-actions">
               <button className="delete-button" onClick={() => setModal({ type: 'confirm-delete', employee: modal.employee })}>Delete</button>
@@ -206,7 +206,7 @@ async function saveEmployee(event) {
             <h2 id="modal-title">{modal.type === 'add' ? 'Add employee' : 'Edit employee'}</h2>
             <form onSubmit={saveEmployee} className="employee-form">
               <label>Full name<input name="name" defaultValue={modal.employee?.name ?? ''} placeholder="e.g. Alex Morgan" required autoFocus /></label>
-              <label>Job title<input name="role" defaultValue={modal.employee?.role ?? ''} placeholder="e.g. Product Designer" required /></label>
+              <label>Job title<input name="position" defaultValue={modal.employee?.position ?? ''} placeholder="e.g. Product Designer" required /></label>
               <div className="form-pair"><label>Department<input name="department" defaultValue={modal.employee?.department ?? ''} placeholder="e.g. Design" required /></label><label>Location<input name="location" defaultValue={modal.employee?.location ?? ''} placeholder="e.g. New York" required /></label></div>
               <label>Work email<input name="email" type="email" defaultValue={modal.employee?.email ?? ''} placeholder="name@company.com" required /></label>
               <div className="modal-actions"><button type="button" className="cancel-button" onClick={() => setModal(null)}>Cancel</button><button className="primary-button form-submit">{modal.type === 'add' ? 'Add employee' : 'Save changes'} <span>→</span></button></div>
