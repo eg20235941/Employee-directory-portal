@@ -1,7 +1,7 @@
 const updateEmployee = async (employees, employeeId, values) => {
   try {
     // 1. Send the updated data to the Node.js backend
-    const response = await fetch(`http://localhost:5000/api/employees/${employeeId}`, {
+    const response = await fetch(`/api/employees/${employeeId}`, {
       method: 'PUT', 
       headers: {
         'Content-Type': 'application/json'
