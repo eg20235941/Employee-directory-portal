@@ -8,3 +8,4 @@ dist/
 *.tfplan
 crash.log
 crash.*.log
+ansible/inventory.ini
