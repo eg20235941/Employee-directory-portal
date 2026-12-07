@@ -1,0 +1,49 @@
+---
+- name: Configure and deploy Employee Directory Portal
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Update apt package cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install Docker and Docker Compose
+      apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+        state: present
+
+    - name: Enable and start Docker
+      systemd:
+        name: docker
+        enabled: yes
+        state: started
+
+    - name: Create application directory
+      file:
+        path: /opt/employee-directory-portal
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: '0755'
+
+    - name: Copy production Docker Compose file
+      copy:
+        src: ../docker-compose.prod.yml
+        dest: /opt/employee-directory-portal/docker-compose.yml
+        owner: ubuntu
+        group: ubuntu
+        mode: '0644'
+
+    - name: Pull application images
+      command: docker compose pull
+      args:
+        chdir: /opt/employee-directory-portal
+
+    - name: Start application containers
+      command: docker compose up -d
+      args:
+        chdir: /opt/employee-directory-portal
