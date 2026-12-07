@@ -47,3 +47,24 @@
       command: docker compose up -d
       args:
         chdir: /opt/employee-directory-portal
+
+    - name: Verify Docker Compose installation
+      command: docker compose version
+      changed_when: false
+
+    - name: Wait for application containers to start
+      command: docker compose ps --status running --services
+      args:
+        chdir: /opt/employee-directory-portal
+      register: running_services
+      retries: 10
+      delay: 5
+      until:
+        - "'mongodb' in running_services.stdout"
+        - "'backend' in running_services.stdout"
+        - "'frontend' in running_services.stdout"
+      changed_when: false
+
+    - name: Display running application services
+      debug:
+        var: running_services.stdout_lines
