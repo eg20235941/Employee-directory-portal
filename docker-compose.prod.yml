@@ -1,6 +1,6 @@
 services:
   mongodb:
-    image: chandima163/employee-directory-portal-mongodb:latest
+    image: chandima163/employee-directory-portal-mongodb:prod
     container_name: employee-mongodb
     restart: unless-stopped
     volumes:
@@ -14,7 +14,7 @@ services:
       retries: 5
 
   backend:
-    image: chandima163/employee-directory-portal-backend:latest
+    image: chandima163/employee-directory-portal-backend:prod
     container_name: employee-backend
     restart: unless-stopped
     environment:
@@ -28,7 +28,7 @@ services:
       - employee-network
 
   frontend:
-    image: chandima163/employee-directory-portal-frontend:latest
+    image: chandima163/employee-directory-portal-frontend:prod
     container_name: employee-frontend
     restart: unless-stopped
     ports:
